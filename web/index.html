@@ -5,20 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Blockchain Certificates V2</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.7.0/ethers.umd.min.js"></script>
 </head>
 <body>
     <div class="container">
         <header>
-            <h1>🎓 Axis Colleges Validator</h1>
-            <button id="connectWallet" class="btn-connect">Connect Wallet</button>
-            <p id="walletAddress" class="wallet-info">Not Connected</p>
+            <h1>DOCUMENT VERIFICATION SYSTEM</h1>
+            <div class="header-right">
+                <p id="walletAddress" class="wallet-info">Not Connected</p>
+                <button id="connectWallet" class="btn-connect">Connect Wallet</button>
+            </div>
         </header>
 
         <div class="tabs">
-            <button class="tab-btn" onclick="showTab('issue')">📝 Issue (Admin)</button>
-            <button class="tab-btn" onclick="showTab('verify')">🔍 Verify (HR)</button>
-            <button class="tab-btn" onclick="showTab('dashboard')">🎒 Student Portfolio</button>
+            <button class="tab-btn" onclick="showTab('issue')"> Issue (Admin)</button>
+            <button class="tab-btn" onclick="showTab('verify')"> Verify (HR)</button>
+            <button class="tab-btn" onclick="showTab('dashboard')"> Student Portfolio</button>
         </div>
 
         <div id="issue" class="tab-content">
@@ -27,7 +32,7 @@
                 <form id="issueForm">
                     <div class="form-group">
                         <label>Document Type</label>
-                        <select id="docType" style="width:100%; padding:10px;">
+                        <select id="docType">
                             <option value="Certificate">Certificate</option>
                             <option value="Marksheet">Marksheet</option>
                             <option value="Legal">Legal Document</option>
@@ -54,7 +59,7 @@
 
         <div id="dashboard" class="tab-content hidden">
             <div class="card">
-                <h2>🎒 My Portfolio</h2>
+                <h2>My Portfolio</h2>
                 <div class="form-group"><label>Enter Student ID</label><input type="text" id="dashboardId" placeholder="STU-1001"></div>
                 <button onclick="loadDashboard()" class="btn-primary">Fetch My Documents</button>
                 <div id="certList" style="margin-top: 20px;"></div>
